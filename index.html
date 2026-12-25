@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>블랑케트의 가치 나침반</title>
+<title>블랑게뜨의 가치 나침반</title>
 <meta name="description" content="그림책 『스갱 아저씨의 염소』를 읽고 산길 갈림길에서 나의 가치를 찾아보는 수업용 게임">
 <script>
 /* ╔══════════════════════════════════════════════════════════════╗
@@ -17,7 +17,7 @@ const EASY_MODE = false;             // 쉬운 말 모드(저학년). 켜면 상
                                      // 파일을 고치지 않고 주소 뒤에 ?easy=1 을 붙여도 쉬운 말로 열려요.
 
 /* [2] 이름과 출처 표기 */
-const APP_NAME = "블랑케트의 가치 나침반";
+const APP_NAME = "블랑게뜨의 가치 나침반";
 const MAKER = "이경미 수석샘";
 const CREDIT = "만든 사람: 이경미 수석샘 (@kyoungmilee1126) · 원작: 알퐁스 도데 『스갱 아저씨의 염소』 · 그림: AI로 만든 그림";
 
@@ -35,7 +35,7 @@ const VALUES = {
 /* [4] 행복 씨앗 20가지: 인생 문장에서 고르는 것
    [이름, 뜻 한 줄, 내려놓는 마음, 예시 문장 1, 예시 문장 2, 그림이 없을 때 쓰는 이모지] */
 const SEEDS = [
-  ["자유","스스로 생각하고 내 길을 고르는 힘","남이 정해 준 길만 따라가는 편안함을","자유는 내 마음의 소리를 듣고 스스로 고르게 해 주니까 소중해요.","블랑케트처럼 넓은 하늘을 보며 내 길을 스스로 고를 거예요.","🪽"],
+  ["자유","스스로 생각하고 내 길을 고르는 힘","남이 정해 준 길만 따라가는 편안함을","자유는 내 마음의 소리를 듣고 스스로 고르게 해 주니까 소중해요.","블랑게뜨처럼 넓은 하늘을 보며 내 길을 스스로 고를 거예요.","🪽"],
   ["호기심","궁금한 것을 끝까지 알아보는 마음","귀찮아서 그냥 넘기는 마음을","호기심은 세상을 더 넓게 보게 해 주니까 소중해요.","궁금한 것이 생기면 질문하고 직접 찾아볼 거예요.","🔍"],
   ["도전","해 보지 않은 일에 먼저 발을 내딛는 힘","실수하지 않으려고 가만히 있는 마음을","도전은 실수도 배움으로 바꿔 주니까 소중해요.","어려운 문제도 포기하지 않고 한 번 더 해 볼 거예요.","⛰️"],
   ["용기","떨려도 옳다고 믿는 쪽으로 내딛는 한 걸음","숨고 싶은 마음을","용기는 무서운 순간에도 나를 앞으로 걷게 해 주니까 소중해요.","틀릴까 봐 떨려도 먼저 손을 들어 내 생각을 말할 거예요.","🔥"],
@@ -58,56 +58,56 @@ const SEEDS = [
 ];
 
 /* [5] 갈림길 8곳
-   place = 장소, t = 제목, s = 상황, easy = 쉬운 말, bl = 블랑케트라면?, emoji·color = 그림이 없을 때 쓰는 이모지와 색
+   place = 장소, t = 제목, s = 상황, easy = 쉬운 말, bl = 블랑게뜨라면?, emoji·color = 그림이 없을 때 쓰는 이모지와 색
    a·b = 두 갈래 길. l = 길 이름, d = 까닭, e = 쉬운 말 길 이름, v = 가치 보석, seed = 행복 씨앗,
    g = 얻은 것, x = 내려놓은 것, q = 책임 질문 */
 const STAGES = [
   {place:"스갱 아저씨네 집", t:"울타리 앞에서", emoji:"🏡", color:"#cfe3b4",
    s:"스갱 아저씨의 울타리는 안전하지만, 멀리 보이는 산이 자꾸 나를 불러요.",
    easy:"집은 안전해요. 그런데 산에 가 보고 싶어요.",
-   bl:"블랑케트는 울타리 밖 산이 궁금해서 마음이 들썩였어요.",
+   bl:"블랑게뜨는 울타리 밖 산이 궁금해서 마음이 들썩였어요.",
    a:{l:"산으로 떠난다", d:"넓은 하늘을 직접 보고 싶어요", e:"산으로 가요", v:{자유:2,용기:1}, seed:"호기심", g:"꿈꾸던 산의 바람과 풀 냄새", x:"아저씨의 보살핌과 안전한 잠자리", q:"아저씨가 걱정하지 않도록 무엇을 할 수 있을까요?"},
    b:{l:"아저씨와 먼저 이야기한다", d:"내 마음을 솔직하게 말해 볼래요", e:"아저씨께 먼저 말해요", v:{배려:1,책임:1,안전:1}, seed:"정직", g:"서로의 마음을 아는 시간", x:"지금 바로 산으로 달려가는 설렘", q:"아저씨가 반대하면 어떻게 내 마음을 다시 전할까요?"}},
   {place:"새 학기 교실", t:"새 학기 첫날", emoji:"🏫", color:"#f3dcae",
    s:"교실 구석에 아무와도 말하지 않는 친구가 있어요. 내 단짝은 빨리 같이 놀자고 해요.",
    easy:"혼자 있는 친구가 있어요. 단짝은 같이 놀자고 해요.",
-   bl:"블랑케트도 낯선 산에 혼자 들어섰어요. 누군가 먼저 말을 걸어 주길 바랐을지도 몰라요.",
+   bl:"블랑게뜨도 낯선 산에 혼자 들어섰어요. 누군가 먼저 말을 걸어 주길 바랐을지도 몰라요.",
    a:{l:"그 친구에게 먼저 말을 건다", d:"혼자 있는 마음을 알 것 같아요", e:"혼자 있는 친구에게 말을 걸어요", v:{배려:2,용기:1}, seed:"친절", g:"새 친구와 연결되는 기쁨", x:"단짝과 바로 노는 편안함", q:"단짝이 서운해하면 뭐라고 말할까요?"},
    b:{l:"단짝과 함께 논다", d:"오래된 우정도 소중해요", e:"단짝과 놀아요", v:{안전:1,배려:1}, seed:"감사", g:"익숙한 친구와의 즐거운 시간", x:"새 친구를 사귈 기회", q:"다음에 그 친구를 위해 할 수 있는 작은 일은 무엇일까요?"}},
   {place:"혼자 공부방", t:"어려운 수학 문제", emoji:"📚", color:"#e9cfa6",
    s:"한 시간째 풀리지 않는 문제가 있어요. 답지를 보면 금방 끝나요.",
    easy:"문제가 너무 어려워요. 답지를 보면 쉽게 끝나요.",
-   bl:"블랑케트는 쉬운 길보다 가 보고 싶은 길을 골랐어요.",
+   bl:"블랑게뜨는 쉬운 길보다 가 보고 싶은 길을 골랐어요.",
    a:{l:"끝까지 혼자 풀어 본다", d:"내 힘으로 해내고 싶어요", e:"혼자 끝까지 풀어요", v:{도전:2,책임:1}, seed:"인내", g:"스스로 알아냈다는 뿌듯함", x:"놀 수 있었던 한 시간", q:"너무 지칠 땐 어떻게 쉬었다가 다시 할까요?"},
    b:{l:"친구에게 도움을 청한다", d:"모르는 건 물어보는 것도 용기예요", e:"친구에게 도와 달라고 해요", v:{용기:1,도전:1,배려:1}, seed:"배움", g:"함께 푸는 즐거움과 새로운 풀이법", x:"혼자 해냈다는 기분", q:"도움을 받았으니 나는 무엇으로 돌려줄 수 있을까요?"}},
   {place:"학교 무대", t:"학교 대표 제안", emoji:"🎤", color:"#f2c9b5",
    s:"선생님이 나에게 학교 대표 발표를 해 보라고 하셨어요. 떨리고 실수할까 봐 걱정돼요.",
    easy:"발표를 해 보라고 하셨어요. 떨려요.",
-   bl:"블랑케트는 떨리는 마음보다 해 보고 싶은 마음이 더 컸어요.",
+   bl:"블랑게뜨는 떨리는 마음보다 해 보고 싶은 마음이 더 컸어요.",
    a:{l:"해 보겠다고 한다", d:"떨려도 도전해 볼래요", e:"해 볼래요", v:{용기:2,도전:1}, seed:"성장", g:"새로운 경험과 자신감", x:"편하게 지켜보는 자리", q:"맡았으니 준비를 위해 무엇을 할까요?"},
    b:{l:"이번엔 사양하고 친구를 응원한다", d:"이번엔 친구가 빛날 차례 같아요", e:"이번엔 친구를 응원해요", v:{배려:2,안전:1}, seed:"희망", g:"부담 없는 마음과 친구를 돕는 기쁨", x:"내가 직접 해 볼 기회", q:"다음 도전을 위해 지금 준비할 수 있는 것은?"}},
   {place:"생일 소풍 언덕", t:"주말의 약속", emoji:"🎂", color:"#d5e8b0",
    s:"이번 토요일, 가족 나들이와 친구 생일 파티가 겹쳤어요.",
    easy:"가족 나들이와 친구 생일 파티가 같은 날이에요.",
-   bl:"블랑케트도 스갱 아저씨와 산 사이에서 오래 망설였어요.",
+   bl:"블랑게뜨도 스갱 아저씨와 산 사이에서 오래 망설였어요.",
    a:{l:"가족 나들이에 간다", d:"가족과의 시간도 다시 오지 않아요", e:"가족과 나들이를 가요", v:{배려:1,책임:1,안전:1}, seed:"평화", g:"가족과의 소중한 추억", x:"친구들과의 신나는 파티", q:"생일인 친구에게 내 마음을 어떻게 전할까요?"},
    b:{l:"친구 생일 파티에 간다", d:"친구의 특별한 날을 함께하고 싶어요", e:"친구 생일 파티에 가요", v:{자유:1,배려:1,용기:1}, seed:"나눔", g:"친구와 더 가까워지는 시간", x:"가족과의 나들이", q:"가족에게 아쉬운 마음을 어떻게 표현할까요?"}},
   {place:"꿈의 화실", t:"나의 꿈", emoji:"🎨", color:"#d9d3ee",
    s:"나는 그림 그리는 게 정말 좋아요. 그런데 어른들은 더 안정적인 꿈을 권해요.",
    easy:"나는 그림이 좋아요. 어른들은 다른 꿈을 권해요.",
-   bl:"블랑케트의 꿈은 넓은 산이었고, 아저씨는 안전한 울타리를 권했어요.",
+   bl:"블랑게뜨의 꿈은 넓은 산이었고, 아저씨는 안전한 울타리를 권했어요.",
    a:{l:"좋아하는 꿈을 따라간다", d:"내 마음이 가는 길을 걷고 싶어요", e:"내가 좋아하는 꿈을 골라요", v:{자유:2,도전:1}, seed:"꿈", g:"좋아하는 일을 하는 행복", x:"걱정 없는 안정감", q:"이 꿈을 위해 오늘 할 수 있는 작은 노력은?"},
    b:{l:"권하는 길도 함께 알아본다", d:"어른들의 경험도 들어 보고 싶어요", e:"어른들 이야기도 들어 봐요", v:{안전:1,배려:1,책임:1}, seed:"경청", g:"더 넓게 생각해 볼 기회", x:"지금 당장 마음껏 꿈꾸는 자유", q:"내 마음도 지키려면 어떻게 이야기할까요?"}},
   {place:"모둠 정자", t:"모둠 발표 전날", emoji:"🛖", color:"#c9e2cf",
    s:"함께 발표할 친구가 아파서 못 온대요. 발표는 내일이에요.",
    easy:"같이 발표할 친구가 아파요. 발표는 내일이에요.",
-   bl:"블랑케트는 혼자였지만, 끝까지 자기 몫을 다하려 했어요.",
+   bl:"블랑게뜨는 혼자였지만, 끝까지 자기 몫을 다하려 했어요.",
    a:{l:"친구 몫까지 내가 준비한다", d:"모둠의 약속을 지키고 싶어요", e:"친구 몫까지 내가 해요", v:{책임:2,도전:1}, seed:"협력", g:"끝까지 해냈다는 자부심", x:"오늘 밤의 여유", q:"아픈 친구에게는 어떤 말을 전할까요?"},
    b:{l:"선생님께 사정을 말씀드린다", d:"함께 발표하는 게 더 의미 있어요", e:"선생님께 말씀드려요", v:{배려:1,용기:1,안전:1}, seed:"용기", g:"모둠 모두가 함께하는 발표", x:"정해진 날 끝내는 깔끔함", q:"미뤄진 만큼 무엇을 더 준비할까요?"}},
   {place:"달빛 등불 숲", t:"밤의 산", emoji:"🌙", color:"#b9c4e6",
-   s:"블랑케트의 산에 밤이 찾아왔어요. 내 삶에도 갑자기 무서운 일이 생긴다면 어떻게 할까요?",
+   s:"블랑게뜨의 산에 밤이 찾아왔어요. 내 삶에도 갑자기 무서운 일이 생긴다면 어떻게 할까요?",
    easy:"밤이 되었어요. 무서운 일이 생겼어요.",
-   bl:"블랑케트는 밤의 산에서 무서운 늑대를 만났어요.",
+   bl:"블랑게뜨는 밤의 산에서 무서운 늑대를 만났어요.",
    a:{l:"물러서지 않고 버틴다", d:"내가 고른 길이니 끝까지 가 볼래요", e:"끝까지 버텨요", v:{용기:2,책임:1}, seed:"인내", g:"끝까지 버틴 단단한 마음", x:"도망칠 수 있었던 안전한 길", q:"혼자 버티기 힘들 땐 누구를 부를 수 있을까요?"},
    b:{l:"큰 소리로 도움을 청한다", d:"도움을 청하는 것도 용기예요", e:"큰 소리로 도와 달라고 해요", v:{안전:1,용기:1,배려:1}, seed:"지혜", g:"나를 지켜 줄 사람들의 손길", x:"혼자 해냈다는 기분", q:"나를 도와준 사람에게 어떻게 고마움을 전할까요?"}}
 ];
@@ -391,7 +391,7 @@ dialog .row{justify-content:center}
 </head>
 <body>
 <header class="hud hide" id="hud">
-  <span class="brand">블랑케트의 가치 나침반</span>
+  <span class="brand">블랑게뜨의 가치 나침반</span>
   <button class="sec hide" id="toMap">지도</button>
   <button class="sec hide" id="over">처음부터</button>
   <span class="prog hide" id="prog"></span>
@@ -479,18 +479,6 @@ function ask(text, yes, no) {
 }
 async function startOver() { if (await ask("지금까지 기록이 지워져요. 다음 친구에게 넘길까요?", "네, 지울게요", "아니요, 이어서 할게요")) { wipe(); go("intro"); } }
 
-/* ----- 소리로 읽어 주기 (한국어 음성이 있을 때만 버튼이 보여요) ----- */
-let koVoice = null;
-const synth = window.speechSynthesis;
-function findVoice() { koVoice = synth ? synth.getVoices().find(v => /^ko/i.test(v.lang)) || null : null; document.querySelectorAll(".speak").forEach(b => b.classList.toggle("hide", !koVoice)); }
-if (synth) { findVoice(); synth.addEventListener?.("voiceschanged", findVoice); }
-const hush = () => { if (synth) synth.cancel(); };
-function speak(text) {
-  if (!koVoice) return;
-  if (synth.speaking) return hush();
-  const u = new SpeechSynthesisUtterance(text); u.voice = koVoice; u.lang = "ko-KR"; u.rate = .95; synth.speak(u);
-}
-
 /* ----- 화면 바꾸기 ----- */
 const VIEWS = {intro, pick, map:mapView, stage:stageView, final:finalView, teacher};
 function render(pop) {
@@ -498,7 +486,7 @@ function render(pop) {
   hud(pop); VIEWS[view]();
 }
 function go(v) {
-  hush(); view = v;
+  view = v;
   if (v !== "intro" && v !== "teacher") { S.view = v; store(); }
   render(); scrollTo(0, 0);
   if (v === "map") lookAtWalker("auto");
@@ -614,18 +602,15 @@ const ORD = ["첫","두","세","네","다섯","여섯","일곱","여덟"], nth =
 const label = c => EASY ? c.e : c.l;
 function stageView() {
   const k = S.i, st = STAGES[k], p = S.picks[k], c = p && st[p], say = EASY ? st.easy : st.s;
-  const speakBtn = `<button class="sec speak ${koVoice ? "" : "hide"}" id="speak" aria-label="소리로 듣기">🔊 듣기</button>`;
-  let page, voice;
+  let page;
   if (!c) {
-    voice = `${st.t}. ${say} 첫 번째 길. ${label(st.a)}. ${EASY ? "" : st.a.d + "."} 두 번째 길. ${label(st.b)}. ${EASY ? "" : st.b.d + "."}`;
-    page = `<div class="rtop"><span class="muted jua" style="font-size:20px;align-self:center">${nth(k)}</span>${speakBtn}</div>
+    page = `<div class="rtop"><span class="muted jua" style="font-size:20px;align-self:center">${nth(k)}</span></div>
       <h2>${st.t}</h2><p class="lead">${say}</p>
-      <div class="think"><b>블랑케트라면?</b>${st.bl}</div>
+      <div class="think"><b>블랑게뜨라면?</b>${st.bl}</div>
       <div class="signs">${["a", "b"].map(o => `<button class="sign ${o === "b" ? "l" : ""}" data-o="${o}"><b>${label(st[o])}</b>${EASY ? "" : `<span>${st[o].d}</span>`}${SHOW_GEMS_BEFORE_PICK ? `<span class="chips">${Object.keys(st[o].v).map(gem).join("")}</span>` : ""}</button>`).join("")}</div>`;
   } else {
     const v = Object.entries(c.v);
-    voice = `내가 고른 길. ${label(c)}. 얻은 것. ${c.g}. 내려놓은 것. ${c.x}. 책임 질문. ${c.q}`;
-    page = `<div class="rtop"><span class="muted jua" style="font-size:20px;align-self:center">내가 고른 길</span>${speakBtn}</div>
+    page = `<div class="rtop"><span class="muted jua" style="font-size:20px;align-self:center">내가 고른 길</span></div>
       <h2>${label(c)}</h2>
       <div class="won">${v.map(([n, x], j) => `<div style="color:${VALUES[n].c};animation-delay:${j * .15}s">${gem(n)}<span>${n} <em data-to="${x}">+${x}</em></span></div>`).join("")}<div class="sd" style="animation-delay:${v.length * .15}s">${seedPic(c.seed)}<span>${c.seed} <small>행복 씨앗</small></span></div></div>
       <div class="res"><div><h3>얻은 것</h3>${c.g}</div><div class="x"><h3>내려놓은 것</h3>${c.x}</div></div>
@@ -633,16 +618,15 @@ function stageView() {
       <div class="row"><button class="pri big" id="back">지도로 돌아가기</button><button class="sec" id="undo">다시 고르기</button></div>`;
   }
   $("stage").innerHTML = `<div class="book"><div class="lpage"><div class="plate">${scenePic(k, !!c)}</div><div class="cap">${k + 1} / ${N} · ${st.place}</div></div><div class="rpage">${page}</div></div>`;
-  $("speak").onclick = () => speak(voice);
   if (c) {
     $("ans").oninput = e => { S.ans[k] = e.target.value; store(); };
     $("back").onclick = () => go("map");
-    $("undo").onclick = () => { S.picks[k] = null; S.ans[k] = ""; hush(); store(); render(); scrollTo(0, 0); };
+    $("undo").onclick = () => { S.picks[k] = null; S.ans[k] = ""; store(); render(); scrollTo(0, 0); };
   }
 }
 $("stage").addEventListener("click", e => {
   const b = e.target.closest("button[data-o]"); if (!b) return;
-  S.picks[S.i] = b.dataset.o; hush(); store(); render(STAGES[S.i][b.dataset.o].v);
+  S.picks[S.i] = b.dataset.o; store(); render(STAGES[S.i][b.dataset.o].v);
   if (portrait()) document.querySelector("#stage .rpage").scrollIntoView({block:"start", behavior:smooth()});
   if (!calm()) $("stage").querySelectorAll("em[data-to]").forEach(m => { let n = 0; const to = +m.dataset.to; m.textContent = "+0"; const t = setInterval(() => { m.textContent = "+" + ++n; if (n >= to) clearInterval(t); }, 350); });
   $("back").focus({preventScroll:true});
@@ -793,7 +777,6 @@ function teacher() {
 
 $("toMap").onclick = () => go("map");
 $("over").onclick = startOver;
-addEventListener("pagehide", hush);
 addEventListener("DOMContentLoaded", () => { IMG = window.PICTURES || {}; render(); });
 </script>
 <script>
